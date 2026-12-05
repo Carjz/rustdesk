@@ -586,7 +586,7 @@ abstract class BasePeerCard extends StatelessWidget {
       menuItems.add(_terminalRunAsAdminAction(context));
     }
 
-    if (isDesktop && peer.platform != kPeerPlatformAndroid) {
+    if ((isDesktop || isAndroid) && peer.platform != kPeerPlatformAndroid) {
       menuItems.add(_tcpTunnelingAction(context));
     }
     if (isWindows && peer.platform == kPeerPlatformWindows) {
@@ -669,7 +669,7 @@ abstract class BasePeerCard extends StatelessWidget {
         action('Terminal', isTerminal: true),
         if (peer.platform == kPeerPlatformWindows)
           action('Terminal (Run as administrator)', isTerminalRunAsAdmin: true),
-        if (isDesktop && peer.platform != kPeerPlatformAndroid)
+        if ((isDesktop || isAndroid) && peer.platform != kPeerPlatformAndroid)
           action('TCP tunneling', isTcpTunneling: true),
         if (isWindows && peer.platform == kPeerPlatformWindows)
           action('RDP', isRDP: true),

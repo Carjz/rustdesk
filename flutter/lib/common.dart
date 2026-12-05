@@ -31,6 +31,7 @@ import 'package:window_size/window_size.dart' as window_size;
 import '../consts.dart';
 import 'common/widgets/overlay.dart';
 import 'mobile/pages/file_manager_page.dart';
+import 'mobile/pages/port_forward_page.dart';
 import 'mobile/pages/remote_page.dart';
 import 'mobile/pages/view_camera_page.dart';
 import 'mobile/pages/terminal_page.dart';
@@ -2725,6 +2726,20 @@ connect(BuildContext context, String id,
             password: password,
             isSharedPassword: isSharedPassword,
             forceRelay: forceRelay,
+          ),
+        ),
+      );
+    } else if (isTcpTunneling) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (BuildContext context) => PortForwardPage(
+            id: id,
+            loginMethod: loginMethod,
+            password: password,
+            isSharedPassword: isSharedPassword,
+            forceRelay: forceRelay,
+            connToken: connToken,
           ),
         ),
       );

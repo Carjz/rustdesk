@@ -16,6 +16,7 @@ use hbb_common::{
 };
 use base::message_proto::*;
 
+#[cfg(not(target_os = "android"))]
 fn run_rdp(port: u16, name: &str) {
     std::process::Command::new("cmdkey")
         .arg("/delete:localhost")
@@ -51,6 +52,9 @@ fn run_rdp(port: u16, name: &str) {
         Err(err) => log::warn!("Failed to launch mstsc: {}", err),
     }
 }
+
+#[cfg(target_os = "android")]
+fn run_rdp(_port: u16, _name: &str) {}
 
 // Show the peer identity with its hostname, using the ID when no alias exists.
 fn rdp_display_name(lc: &Arc<RwLock<LoginConfigHandler>>, id: &str) -> String {
